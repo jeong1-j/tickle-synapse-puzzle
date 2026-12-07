@@ -1,0 +1,597 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TICKLE : SYNAPSE PUZZLE</title><style>*{box-sizing:border-box} :root{color-scheme:dark;font-family:Inter,Arial,'Noto Sans KR','Malgun Gothic',sans-serif;background:#0c1020;color:#edf2ff} body{margin:0;background:radial-gradient(ellipse at 50% 10%,#202542 0,#10162a 48%,#0b1020 100%);min-height:100vh} button,input,select{font:inherit} button{border:1px solid #3b4964;background:#1b2540;color:#e6edfb;border-radius:10px;padding:10px 15px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}button:hover:not(:disabled){border-color:#87e5ce;background:#2b3c55;transform:translateY(-1px)}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible,[data-slot]:focus-visible{outline:2px solid #82e8d0;outline-offset:3px}.primary{background:#80edcd;color:#102b32;border-color:#a7ffdf;font-weight:800;box-shadow:0 0 18px #7af1ce22}.primary:hover:not(:disabled){background:#b0ffe4;color:#102b32}.tickle{min-height:100vh;max-width:1120px;margin:auto;padding:16px 22px 22px}.game{display:flex;flex-direction:column;gap:12px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;font-size:22px;letter-spacing:-1px}.brand span,.menu h1 span{color:#7ce6cb}.brand small{font-size:11px;letter-spacing:2px;color:#b2c2df}.top-right{display:flex;align-items:center;gap:8px}.top-right button{padding:7px 13px}.score{font-size:11px;letter-spacing:1px;color:#b0c0d9;margin-right:10px}.score b{font-size:17px;color:#ffd277;margin-left:4px}.progress{display:flex;gap:5px}.progress i{height:4px;flex:1;background:#29344e;border-radius:10px}.progress .done{background:#568b82}.progress .current{background:#82efd1;box-shadow:0 0 10px #82efd1}.mission{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#84dcca}.mission h2{font-size:19px;margin:5px 0}.goals{display:flex;flex-wrap:wrap;gap:5px;font-size:11px}.goals span{border:1px solid #3b4863;padding:6px 9px;border-radius:8px;color:#b9c7de}.goals b{color:#f5e4aa}.arena{border:1px solid #3b4965;background:linear-gradient(160deg,#16213a,#10172c);border-radius:19px;overflow:hidden;box-shadow:0 12px 45px #04081366,inset 0 0 50px #354d6e12}.arena-head,.arena-foot{display:flex;align-items:center;gap:14px;padding:10px 15px;color:#aabbd5;font-size:11px}.arena-head{justify-content:space-between}.arena-foot{border-top:1px solid #303e58}.arena-foot span:last-child{margin-left:auto;font-variant-numeric:tabular-nums;color:#ffe0a0}.dot,.legend{display:inline-block;width:8px;height:8px;border-radius:50%;background:#84e6cd;margin-right:5px;box-shadow:0 0 9px currentColor}.legend.i{background:#c58aff}.legend.gold{background:#ffd277}.board{width:100%;overflow:auto}.board svg{display:block;width:100%;max-height:330px;min-height:210px}.soma{fill:url(#cell);stroke:#789ac6;stroke-width:2}.dendrite,.axon{fill:none;stroke:#455d7a;stroke-width:8;stroke-linecap:round}.axon{stroke-width:10}.neuron-label,.monster-name{font-size:11px;font-weight:800;letter-spacing:1.5px;fill:#bacbe4}.voltage{fill:#f2f6ff;font-size:13px;font-weight:700}.socket{cursor:pointer;outline:none}.socket.active rect,.socket:hover rect{stroke:#a5ddff;stroke-width:1;fill:#90c6ff12}.socket:focus-visible rect{stroke:#a5ddff;stroke-width:2}.monster{animation:float 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.monster.alert{filter:url(#glow);animation:shake .15s linear infinite alternate}@keyframes float{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes shake{to{transform:translateX(3px) scale(1.06)}}.lower{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tools,.monitor{border:1px solid #35445f;border-radius:14px;background:#151e33;padding:12px 14px}.section-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:750;letter-spacing:.6px;color:#bac9e0;margin-bottom:8px}.section-title span:last-child{font-size:10px;color:#90a2bc;letter-spacing:0;font-weight:400}.pieces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.piece{display:flex;flex-direction:column;align-items:center;padding:7px 3px;gap:2px;touch-action:none;user-select:none}.piece b{font-size:21px;line-height:1.1}.piece span{font-size:11px}.piece small{font-size:10px;color:#bdc9db}.e{color:#82f4d0}.i{color:#d2a3ff}.power{color:#ffd283}.repeat{color:#8ebaff}.delay{color:#f0a6bd}.chosen{border-color:currentColor!important;box-shadow:inset 0 0 14px #78dce323}.hint{font-size:11px;color:#9eafc8;line-height:1.5;margin:6px 0 10px}.slot-tabs{display:flex;gap:4px;flex-wrap:wrap}.slot-tabs button{padding:5px 7px;font-size:11px}.placed{display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-height:35px;margin:5px 0}.chip{padding:5px 8px;font-size:11px;touch-action:none;user-select:none}.chip small{opacity:.7}.range-label{font-size:11px;color:#b2c2da;display:flex;justify-content:space-between}.range-label b{color:#d6fbed}input[type=range]{width:100%;accent-color:#80edcd;margin:2px 0 7px;height:16px}.timeline-svg{width:100%;display:block;margin-bottom:12px}.monitor canvas{width:100%;height:auto;display:block;max-height:190px}.actions{display:flex;gap:14px;align-items:center;justify-content:space-between}.feedback{font-size:12px;color:#aebed4;line-height:1.5}.feedback.success{color:#84efd0}.feedback.failed{color:#ffc0b9}.action-buttons{display:flex;gap:7px;flex-shrink:0}.action-buttons .primary{min-width:130px}.disclaimer{font-size:10px;color:#8291ac;text-align:center}.disclaimer button{background:transparent;border:0;padding:2px;color:#9bc5d4;text-decoration:underline}.menu{min-height:90vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at 50% 45%,#27365855,transparent 65%);position:relative}.menu-monsters svg{width:190px;height:140px;filter:drop-shadow(0 0 35px #8e65ec55)}.menu h1{font-size:clamp(48px,11vw,100px);line-height:.95;letter-spacing:-4px;margin:5px 0 15px}.menu h1 small{display:block;font-size:clamp(14px,3vw,25px);letter-spacing:6px;margin-top:13px;color:#bfd4ef}.menu p{color:#a9b9d0;margin:14px 0 23px}.menu-buttons{width:min(300px,95%);display:grid;grid-template-columns:1fr 1fr;gap:8px}.menu-buttons .primary{grid-column:1/-1;display:flex;justify-content:space-between}.foot{font-size:11px;color:#8b9bb6;margin:25px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:25px;width:min(350px,90%)}.stats div{background:#1d2a45;border:1px solid #3d4f6b;padding:15px;border-radius:12px;color:#a9bdd4;font-size:12px}.stats strong{display:block;font-size:24px;color:#8cecd0;margin-top:6px}.overlay{position:fixed;inset:0;background:#090d19cc;display:grid;place-items:center;z-index:30;padding:20px}.dialog{position:relative;max-width:530px;width:100%;background:#202c46;border:1px solid #566e8b;padding:25px;border-radius:18px;box-shadow:0 20px 80px #0007}.dialog h2{margin:12px 0}.dialog p,.dialog label{color:#c4d1e5;line-height:1.65;font-size:13px}.dialog label{display:block;margin:16px 0}.dialog select{margin-left:12px;background:#111c32;color:#e0edff;padding:5px}.close{position:absolute;top:10px;right:10px;padding:5px 10px}.drag-ghost{position:fixed;pointer-events:none;z-index:100;background:#273653;border:1px solid currentColor;padding:10px 15px;border-radius:12px;transform:translate(-50%,-50%);box-shadow:0 5px 20px #0009;font-size:13px}.reduce .monster{animation:none}.reduce button{transition:none}@media(max-width:720px){.tickle{padding:12px 10px}.lower{grid-template-columns:1fr}.brand{font-size:17px}.brand small{display:block;font-size:8px}.mission{align-items:flex-start;flex-direction:column}.mission h2{font-size:16px}.arena-head{font-size:10px;padding:9px}.board svg{min-width:640px;min-height:240px}.board{scrollbar-width:thin}.actions{align-items:stretch;flex-direction:column}.action-buttons{justify-content:stretch}.action-buttons button{flex:1}.arena-foot{padding:8px;gap:8px;font-size:10px}.menu h1{letter-spacing:-2px}}@media(prefers-reduced-motion:reduce){.monster{animation:none}button{transition:none}}
+.stim-preview{display:flex;flex-wrap:wrap;gap:4px;margin:-5px 0 12px}.stim-preview span{font-size:10px;padding:3px 6px;border:1px solid #37455e;border-radius:5px;background:#19253b}.socket rect{touch-action:none}
+/* V2: one-screen game, not a scrolling dashboard. */
+:root{font-family:Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;background:#080d1c}body{margin:0;background:#080d1c}.tickle{max-width:none;padding:10px 12px;height:100dvh;min-height:0;overflow:hidden}.game{height:100%;min-height:0;display:grid;grid-template-rows:64px minmax(0,1fr) minmax(62px,12%) 64px 94px;gap:8px;max-width:1600px;margin:auto}.hud{display:grid;grid-template-columns: minmax(110px,1fr) minmax(0,3fr) minmax(0,1.4fr);padding:8px 14px;border:1px solid #2d3b56;border-radius:13px;background:#161e32}.stage-label{display:flex;flex-direction:column;gap:3px;white-space:nowrap}.stage-label small{font-size:11px;color:#a6b3cc;font-weight:800}.stage-label strong{color:#dfc6ff;font-size:14px}.hud h2{margin:0;text-align:center;font-size:clamp(16px,2.3vw,25px);line-height:1.3;word-break:keep-all}.top-right{justify-content:flex-end;gap:6px}.top-right button{min-width:44px;min-height:44px;padding:4px 8px;font-weight:800;font-size:20px}.score{white-space:nowrap;color:#ffd277;margin:0;font-size:15px}.arena{position:relative;min-height:0;background:radial-gradient(ellipse at 56% 45%,#1b3046 0,#101b31 50%,#0b1224 90%);border-radius:15px}.board{position:absolute;inset:0;overflow:hidden}.board svg{width:100%;height:100%;max-height:none;min-height:0;min-width:0}.soma{stroke:#9cebd6;stroke-width:1.8;filter:drop-shadow(0 0 14px #7fe1c055)}.dendrite,.axon{stroke:#33586a;stroke-width:13}.axon{stroke:#406b77;stroke-width:15}.monster{filter:drop-shadow(0 0 14px #a87ce94a);animation:float 3s ease-in-out infinite;transform-origin:center}.monster-wrap{transform-box:view-box}.monster-name{font-size:13px}.neuron-label{font-size:11px;letter-spacing:0}.voltage{font-size:19px;fill:#b8f9e4}.socket.active rect{stroke:#76eaca;stroke-width:1.5;fill:#92f0d414}.socket:hover rect{fill:#8ef8dd26}.mini-graph{position:absolute;right:12px;bottom:12px;width:clamp(160px,24%,320px);background:#101a2ded;border:1px solid #3c516b;border-radius:10px;padding:8px;pointer-events:none}.graph-title{font-size:12px;font-weight:700;color:#dce6f7;display:flex;justify-content:space-between}.graph-title span{font-size:10px;color:#93a7bd}.mini-graph canvas{width:100%;height:auto;display:block}.monster-tag{position:absolute;left:3%;bottom:18px;font-size:12px;font-weight:700;max-width:34%;white-space:normal}.monster-tag span{display:inline-block;background:#132b3b;border:1px solid currentColor;border-radius:16px;padding:6px 11px}.arena-status{position:absolute;bottom:12px;left:29%;right:26%;text-align:center;font-size:13px;line-height:1.4;color:#c8e8df;font-weight:700;pointer-events:none;text-shadow:0 2px 4px #000}.arena-clock{position:absolute;right:12px;top:10px;color:#9fb3c8;font-size:11px}.timeline-panel{min-height:0;display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;background:#121c30;border:1px solid #33425c;border-radius:12px;padding:5px 10px}.timeline-label{font-size:13px;font-weight:750;display:flex;flex-direction:column;gap:6px}.timeline-label small{font-size:10px;font-weight:400;color:#a1afc6}.timeline-panel #timeline{height:100%;min-height:0}.timeline-panel svg{width:100%;height:100%;display:block}.slot-editor{background:#111b2f;border:1px solid #2d3b54;border-radius:10px;display:grid;grid-template-columns:minmax(85px,1fr) minmax(90px,1.2fr) minmax(100px,2fr) minmax(100px,2fr) 44px;gap:10px;align-items:center;padding:5px 10px}.slot-info{display:flex;flex-direction:column;gap:3px}.slot-info b{font-size:14px;color:#a9eddb}.slot-info small,.empty-slot{font-size:11px;color:#9aafc7}.placed{margin:0;gap:3px;min-height:0;flex-wrap:nowrap}.chip{padding:5px 7px;min-height:34px;font-size:15px}.time-control{display:flex;flex-direction:column;gap:3px;min-width:0}.time-control span{font-size:12px;color:#b6c6df;display:flex;justify-content:space-between}.time-control input{width:100%;margin:0;accent-color:#76e6c7}.small-help{height:44px;padding:0;font-weight:800}.actionbar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.4fr);gap:8px;min-height:0}.actionbar .pieces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.actionbar button{height:100%;min-height:44px;min-width:0}.actionbar .piece{justify-content:center;gap:6px;border-color:currentColor;background:linear-gradient(145deg,#28364f,#141f33);border-radius:12px}.actionbar .piece b{font-size:clamp(23px,3vw,34px);text-shadow:0 0 12px currentColor;line-height:1}.actionbar .piece span{font-size:clamp(12px,1.4vw,15px);white-space:nowrap;font-weight:800;color:#eaf2ff}.actionbar .action-buttons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.5fr);gap:8px}.actionbar .action-buttons button:not(.primary){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:4px}.actionbar .action-buttons b{font-size:27px;line-height:1}.actionbar .action-buttons span{font-size:12px;white-space:nowrap}.actionbar .primary{font-size:clamp(18px,2.4vw,29px);font-weight:900;min-width:0;white-space:nowrap;border-radius:12px;padding:5px}.dialog{max-height:88dvh;overflow:auto}.reduce .monster{animation:none}
+@media(max-height:650px) and (min-width:701px){.tickle{padding:6px}.game{grid-template-rows:50px minmax(0,1fr) 58px 55px 70px;gap:5px}.hud{padding:4px 8px}.top-right button{min-height:40px;min-width:40px}.mini-graph{width:20%;padding:4px}.arena-status{font-size:11px}.actionbar .piece b{font-size:23px}}
+@media(max-width:700px){.tickle{padding:6px}.game{grid-template-rows:54px minmax(0,1fr) 64px 93px 126px;gap:5px}.hud{grid-template-columns:74px minmax(0,1fr) auto;padding:4px 6px;gap:4px}.stage-label small{font-size:9px}.stage-label strong{font-size:10px;overflow:hidden;text-overflow:ellipsis}.hud h2{font-size:14px}.top-right{gap:3px}.top-right button{min-width:32px;min-height:44px;font-size:15px;padding:3px}.score{display:none}.mini-graph{width:35%;right:5px;bottom:6px;padding:4px}.graph-title{font-size:10px}.monster-tag{bottom:8px;left:5px;font-size:9px}.monster-tag span{padding:4px 5px}.arena-status{font-size:10px;left:4px;right:4px;top:8px;bottom:auto}.arena-clock{display:none}.board svg{min-width:0;min-height:0}.timeline-panel{grid-template-columns:58px 1fr;padding:3px 5px}.timeline-label{font-size:10px}.timeline-label small{font-size:8px}.slot-editor{grid-template-columns:1fr 1fr 40px;grid-template-rows:38px 36px;gap:3px;padding:4px 6px}.slot-info{grid-column:1;grid-row:1}.placed{grid-column:2;grid-row:1}.small-help{grid-column:3;grid-row:1}.time-control{grid-row:2;grid-column:auto}.time-control span{font-size:11px}.actionbar{grid-template-columns:1fr;grid-template-rows:60px 61px;gap:5px}.actionbar .pieces,.actionbar .action-buttons{gap:4px}.actionbar .piece b{font-size:22px}.actionbar .piece span{font-size:11px}.actionbar .piece{gap:3px}.actionbar .action-buttons b{font-size:21px}.actionbar .action-buttons span{font-size:11px}.actionbar .primary{font-size:20px}}
+.arena.multi .mini-graph{right:8px;bottom:7px;width:19%}.arena.multi .board{bottom:28px}.arena.multi .monster-tag{display:none}.arena.multi .arena-status{left:10px;right:22%;text-align:left}.timeline-panel svg{overflow:visible}.timeline-panel #timeline{touch-action:none}.socket{touch-action:none}.actionbar .piece:disabled{opacity:.48}.menu{min-height:100%}
+@media(max-width:700px){.arena.multi .mini-graph{width:29%;bottom:3px}.arena.multi .arena-status{left:5px;right:5px;text-align:center}.arena.multi .board{bottom:25px}.top-right button{min-width:36px}.hud{grid-template-columns:70px minmax(0,1fr) auto}}
+.timeline-panel #timeline svg{width:100%;height:100%;}.actionbar .piece:disabled{opacity:.5}.menu .monster{filter:drop-shadow(0 0 20px #ad85ee77)}
+</style></head><body><div id="root"></div><script type="module">const REST = -70, THRESHOLD = -55, PEAK = 30, STEP = 10, END = 2000, REFRACTORY = 150, TAU_E = 240, TAU_I = 300;
+const PIECES = ['e', 'i', 'power', 'repeat', 'delay'];
+const newEntry = () => ({ pieces: [], start: 400, interval: 120 });
+function emptyPlan(s) { return Object.fromEntries(s.slots.map(x => [x.id, newEntry()])); }
+function used(p, kind) { return Object.values(p).reduce((a, b) => a + b.pieces.filter(x => x === kind).length, 0); }
+function canPlace(stage, plan, id, piece, ignore) { const s = stage.slots.find(x => x.id === id), v = plan[id]; if (!s || !v || id === ignore)
+    return false; if (used(plan, piece) - (ignore ? 1 : 0) >= stage.budget[piece] || v.pieces.length >= s.capacity)
+    return false; if (piece === 'e' || piece === 'i')
+    return s.type === piece && !v.pieces.some(x => x === 'e' || x === 'i'); return v.pieces.includes(s.type); }
+function plannedSignals(stage, p) { const out = []; for (const s of stage.slots) {
+    const v = p[s.id];
+    if (!v || !v.pieces.includes(s.type))
+        continue;
+    const n = (x) => v.pieces.filter(y => y === x).length;
+    const amplitude = Math.min(24, (9 + 5 * n('power')) * s.weight);
+    for (let j = 0; j <= n('repeat'); j++) {
+        out.push({ neuron: s.neuron, type: s.type, at: v.start + s.lag + 150 * n('delay') + j * v.interval, amplitude, source: 'player', slot: s.id });
+    }
+} return out; }
+function contribution(s, t) { return t < s.at ? 0 : s.amplitude * Math.exp(-(t - s.at) / (s.type === 'e' ? TAU_E : TAU_I)); }
+function simulate(stage, plan) { const events = [...stage.stimuli, ...plannedSignals(stage, plan)].map(x => ({ ...x })); const received = [], fires = [], frames = [], last = Array(stage.neurons).fill(-Infinity); let active = Array.from({ length: stage.neurons }, () => []); for (let t = 0; t <= END; t += STEP) {
+    for (const e of events.filter(x => x.at > t - STEP && x.at <= t)) {
+        received.push({ ...e, at: t });
+        if (t - last[e.neuron] >= REFRACTORY)
+            active[e.neuron].push({ ...e, at: t });
+    }
+    const row = [];
+    for (let n = 0; n < stage.neurons; n++) {
+        if (t - last[n] < REFRACTORY) {
+            row.push(REST);
+            continue;
+        }
+        let v = REST;
+        for (const e of active[n])
+            v += (e.type === 'e' ? 1 : -1) * contribution(e, t);
+        if (v >= THRESHOLD + (stage.relative && t - last[n] < 250 ? 5 : 0)) {
+            fires.push({ neuron: n, at: t, peak: PEAK });
+            last[n] = t;
+            active[n] = [];
+            row.push(PEAK);
+            for (const l of stage.links.filter(x => x.from === n))
+                events.push({ neuron: l.to, type: l.type, at: t + l.lag, amplitude: l.strength, source: 'relay', from: n });
+        }
+        else
+            row.push(v);
+    }
+    frames.push(row);
+} const counts = stage.goal.map((_, i) => fires.filter(f => f.neuron === i).length); const success = (!stage.relayRequired || received.some(e => e.source === 'relay')) && stage.goal.every((g, i) => g === null || counts[i] === g) && (!stage.window || fires.some(f => f.neuron === 0 && f.at >= stage.window[0] && f.at <= stage.window[1])); return { events, received, fires, frames, counts, success }; }
+const slot = (id, neuron, type, weight, lag, capacity = 4) => ({ id, neuron, type, weight, lag, capacity });
+const slots = (n) => [slot(`${n}A`, n, 'e', 1, 60), slot(`${n}B`, n, 'i', 1.25, 90), slot(`${n}C`, n, 'e', 1.35, 110), slot(`${n}D`, n, 'i', .8, 40)];
+const m = (neuron, type, at, amplitude) => ({ neuron, type, at, amplitude, source: 'monster' });
+const b = (e, i, power, repeat, delay) => ({ e, i, power, repeat, delay });
+const p = (pieces, start = 400, interval = 120) => ({ pieces, start, interval });
+const stage = (name, monster, mission, stimuli, budget, goal, solution, extra = {}) => ({ name, monster, subtitle: ['간지럼 괴물', '졸음 괴물', '쌍둥이 괴물', '파동 괴물', '혼돈 괴물'][monster], mission, neurons: 1, slots: slots(0), stimuli, links: [], budget, goal, solution, ...extra });
+const STAGES = [
+    stage('TICKLE', 0, '발화를 막아라!', [m(0, 'e', 600, 19)], b(0, 2, 1, 0, 1), [0], { '0B': p(['i'], 510) }),
+    stage('TICKLE / II', 0, '역치 바로 아래로!', [m(0, 'e', 600, 26)], b(0, 1, 1, 0, 0), [0], { '0B': p(['i', 'power'], 510) }),
+    stage('TICKLE / III', 0, '늦기 전에 막아라!', [m(0, 'e', 400, 19), m(0, 'e', 1000, 19)], b(0, 2, 1, 1, 1), [0], { '0B': p(['i'], 310), '0D': p(['i', 'power'], 960) }),
+    stage('SLEEPY', 1, '잠든 뉴런을 깨워라!', [m(0, 'i', 500, 8)], b(2, 0, 1, 0, 1), [1], { '0C': p(['e', 'power'], 890) }),
+    stage('SLEEPY / II', 1, '다른 강도, 같은 발화!', [], b(2, 0, 2, 0, 0), [1], { '0C': p(['e', 'power'], 490) }, { comparison: true }),
+    stage('SLEEPY / III', 1, '정확히 세 번 발화하라!', [m(0, 'i', 100, 3)], b(1, 0, 1, 2, 0), [3], { '0C': p(['e', 'power', 'repeat', 'repeat'], 290, 400) }),
+    stage('TWINS', 2, '약한 두 신호를 모아라!', [], b(2, 0, 0, 0, 0), [1], { '0A': p(['e'], 540), '0C': p(['e'], 490) }),
+    stage('TWINS / II', 2, '도착 시간을 맞춰라!', [m(0, 'i', 1000, 4)], b(2, 0, 0, 0, 1), [1], { '0A': p(['e', 'delay'], 390), '0C': p(['e'], 490) }, { window: [590, 610] }),
+    stage('TWINS / III', 2, '억제를 이기고 한 번만!', [m(0, 'i', 600, 9), m(0, 'e', 600, 6)], b(2, 1, 0, 0, 0), [1], { '0A': p(['e'], 540), '0C': p(['e'], 490) }),
+    stage('ECHO', 3, '사라지기 전에 겹쳐라!', [], b(1, 0, 0, 1, 0), [1], { '0A': p(['e', 'repeat'], 400, 60) }),
+    stage('ECHO / II', 3, '회복 후 다시 발화하라!', [], b(1, 0, 1, 1, 0), [2], { '0C': p(['e', 'power', 'repeat'], 400, 250) }, { window: [500, 520] }),
+    stage('ECHO / III', 3, '빠르게 두 번 발화하라!', [], b(1, 0, 2, 1, 0), [2], { '0C': p(['e', 'power', 'power', 'repeat'], 400, 180) }, { relative: true, window: [500, 520] }),
+    stage('CHAOS', 4, '다음 뉴런에 신호를 보내라!', [], b(1, 0, 1, 0, 0), [1, 0], { '0C': p(['e', 'power'], 490) }, { neurons: 2, slots: [...slots(0), ...slots(1)], links: [{ from: 0, to: 1, type: 'e', strength: 10, lag: 250 }], relayRequired: true }),
+    stage('CHAOS / II', 4, 'A만 발화시켜라!', [m(0, 'i', 450, 7), m(0, 'e', 650, 9), m(1, 'e', 900, 9)], b(2, 1, 1, 0, 1), [1, 0], { '0C': p(['e', 'power'], 540), '1B': p(['i'], 810) }, { neurons: 2, slots: [...slots(0), ...slots(1)], links: [{ from: 0, to: 1, type: 'e', strength: 16, lag: 250 }] }),
+    stage('CHAOS CORE', 4, 'A와 B의 신호로 C를 깨워라!', [m(0, 'e', 600, 10), m(1, 'e', 600, 10)], b(2, 0, 0, 0, 0), [1, 1, 1], { '0A': p(['e'], 540), '1A': p(['e'], 540) }, { neurons: 3, slots: [...slots(0).slice(0, 3), ...slots(1).slice(0, 3), ...slots(2).slice(0, 3)], links: [{ from: 0, to: 2, type: 'e', strength: 9, lag: 300 }, { from: 1, to: 2, type: 'e', strength: 9, lag: 300 }] })
+];
+
+const NAMES = { e: '흥분성', i: '억제성', power: '강도', repeat: '반복', delay: '지연' };
+const ICONS = { e: '＋', i: '−', power: '◆', repeat: '↻', delay: '◷' };
+const COLORS = ['#72f5cf', '#c58aff', '#ffd277'];
+const letter = (n) => String.fromCharCode(65 + n);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const fmt = (t) => `${(t / 10).toFixed(0)} ms`;
+const saveKey = 'tickle-synapse-v2';
+const esc = (s) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function monster(n) { const c = ['#9362eb', '#69a7f0', '#ffb47c', '#c18af8', '#82e8d0'][n]; const eye = n === 1 ? '<path d="M-26 0q8 9 16 0 M10 0q8 9 16 0" fill="none" stroke="#18213c" stroke-width="4" stroke-linecap="round"/>' : '<ellipse cx="-20" cy="-6" rx="12" ry="16" fill="#fff2ff"/><ellipse cx="20" cy="-6" rx="12" ry="16" fill="#fff2ff"/><ellipse cx="-17" cy="-3" rx="6" ry="9" fill="#261c40"/><ellipse cx="23" cy="-3" rx="6" ry="9" fill="#261c40"/><circle cx="-15" cy="-6" r="2" fill="white"/><circle cx="25" cy="-6" r="2" fill="white"/>'; const face = `<defs><radialGradient id="creature${n}" cx=".4" cy=".25" r=".8"><stop stop-color="#f5dcff"/><stop offset=".42" stop-color="${c}"/><stop offset="1" stop-color="#463269"/></radialGradient></defs><path d="M-49 7Q-50 -38 -15 -42Q12 -55 37 -27Q60 -4 45 27Q28 48 0 39Q-33 49 -49 7Z" fill="url(#creature${n})" stroke="#f2d6ff" stroke-opacity=".7" stroke-width="2"/><ellipse cx="-23" cy="16" rx="9" ry="4" fill="#ff9dc6" opacity=".65"/><ellipse cx="23" cy="16" rx="9" ry="4" fill="#ff9dc6" opacity=".65"/>${eye}<path class="mouth" d="M-12 13 Q0 20 12 13 Q0 34 -12 13Z" fill="#452451" stroke="#452451" stroke-width="1" stroke-linecap="round"/>`; const tent = n === 0 ? '<g stroke="#9362eb" stroke-width="11" fill="none" stroke-linecap="round"><path d="M-34 22q-30 8 -30 24t-12 8M-8 34q-7 24 -20 24M24 31q8 24 23 22M43 14q23 3 26 22"/></g>' : n === 3 ? '<g fill="none" stroke="#d0a5fa" opacity=".45"><circle r="65"/><circle r="77" stroke-dasharray="4 7"/></g>' : n === 4 ? '<path d="M-42 -27l-13 -27 26 13M36 -29l19 -24 -6 33" fill="#a778ea"/>' : ''; return n === 2 ? `<g transform="translate(-28 0) scale(.72)">${face}</g><g transform="translate(32 6) scale(.72)">${face}</g>` : `${tent}${face}${n === 1 ? '<text x="49" y="-32" fill="#c5e2ff" font-size="19">z Z</text>' : ''}`; }
+function position(stage, n) { if (stage.neurons === 1)
+    return { x: 515, y: 177 }; if (stage.neurons === 2)
+    return { x: 330 + n * 410, y: 177 }; return n === 0 ? { x: 285, y: 106 } : n === 1 ? { x: 285, y: 265 } : { x: 715, y: 181 }; }
+function socketPos(stage, id) { const s = stage.slots.find(x => x.id === id); const q = position(stage, s.neuron); const j = stage.slots.filter(x => x.neuron === s.neuron).findIndex(x => x.id === id); const offs = stage.neurons === 3 ? [[-112, -48], [-134, 7], [-105, 49]] : [[-120, -85], [-151, -28], [-151, 37], [-112, 94]]; return { x: q.x + offs[j][0], y: q.y + offs[j][1] }; }
+function pathLink(stage, from, to) { const a = position(stage, from), b = position(stage, to); return `M${a.x + 48} ${a.y} C${a.x + 128} ${a.y},${b.x - 106} ${b.y},${b.x - 47} ${b.y}`; }
+function makeBoard(stage, p, active) {
+    let paths = '', cells = '', links = '';
+    for (const l of stage.links)
+        links += `<path d="${pathLink(stage, l.from, l.to)}" class="axon"/><path d="${pathLink(stage, l.from, l.to)}" fill="none" stroke="${l.type === 'e' ? COLORS[0] : COLORS[1]}" stroke-width="2" stroke-dasharray="3 8" opacity=".55"/><text x="${(position(stage, l.from).x + position(stage, l.to).x) / 2}" y="${(position(stage, l.from).y + position(stage, l.to).y) / 2 - 14}" fill="${l.type === 'e' ? COLORS[0] : COLORS[1]}" font-size="11" text-anchor="middle">${l.type === 'e' ? '흥분성 연결' : '억제성 연결'}</text>`;
+    for (let n = 0; n < stage.neurons; n++) {
+        const q = position(stage, n);
+        const end = stage.neurons === 1 ? q.x + 235 : stage.links.some(l => l.from === n) ? q.x + 84 : q.x + 120;
+        paths += `<path d="M${q.x + 35} ${q.y} Q${q.x + 68} ${q.y - 12} ${q.x + 84} ${q.y} L${end} ${q.y}" class="axon"/><path d="M${end - 12} ${q.y}l12 -12m-12 12l12 12" stroke="#506581" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+        cells += `<g transform="translate(${q.x} ${q.y})"><path class="soma" id="soma${n}" d="M-43 -9 Q-47 -28 -23 -33 Q-11 -49 8 -40 Q35 -47 40 -19 Q54 -6 42 12 Q41 37 16 35 Q0 48 -17 33 Q-46 37 -43 11Z"/><circle r="19" fill="#283d60" stroke="#6785ab" stroke-width="1.3"/><circle r="8" fill="#8db4df" opacity=".65"/><text text-anchor="middle" y="-64" class="voltage" id="voltage${n}">−70.0 mV</text><text text-anchor="middle" y="-49" class="neuron-label" id="threshold${n}">역치 −55 mV</text><text text-anchor="middle" y="4" fill="white" font-weight="800" font-size="15">${letter(n)}</text><rect x="-45" y="53" width="90" height="6" rx="3" fill="#334661"/><rect id="meter${n}" x="-45" y="53" width="20" height="6" rx="3" fill="#80edcd"/><path d="M25 50v13" stroke="#ffd277" stroke-dasharray="2 2"/><text text-anchor="middle" y="77" class="neuron-label" id="count${n}">발화 0회</text><circle id="wave${n}" r="52" fill="none" stroke="#ffd277" stroke-width="2" opacity="0"/></g>`;
+    }
+    let sockets = '';
+    for (const s of stage.slots) {
+        const q = position(stage, s.neuron), a = socketPos(stage, s.id), col = s.type === 'e' ? COLORS[0] : COLORS[1], v = p[s.id];
+        paths += `<path d="M${a.x + 24} ${a.y} C${a.x + 62} ${a.y},${q.x - 73} ${q.y},${q.x - 38} ${q.y}" class="dendrite"/><path d="M${a.x + 24} ${a.y} C${a.x + 62} ${a.y},${q.x - 73} ${q.y},${q.x - 38} ${q.y}" stroke="${col}" stroke-width="1" fill="none" opacity=".3"/>`;
+        sockets += `<g role="button" tabindex="0" aria-label="${letter(s.neuron)} ${s.id.slice(1)} ${NAMES[s.type]} 슬롯" data-slot="${s.id}" class="socket ${active === s.id ? 'active' : ''}" transform="translate(${a.x} ${a.y})"><rect x="-35" y="-26" width="70" height="52" rx="15" fill="transparent"/><circle cx="9" cy="0" r="20" fill="#192d40" stroke="${col}" stroke-width="1.5"/><text x="9" y="6" text-anchor="middle" font-size="22" fill="${col}">${s.type === 'e' ? '+' : '−'}</text><path d="M-8 -13Q-28 -17 -28 0Q-28 17 -8 13Z" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2"/><path d="M8 -15Q26 -10 26 0Q26 10 8 15" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/><circle cx="-2" cy="-5" r="2" fill="${col}"/><circle cx="2" cy="4" r="1.6" fill="${col}"/><text x="0" y="-20" text-anchor="middle" font-size="9" fill="#aebbd2">${s.id.slice(1)} · ×${s.weight}</text><text x="0" y="25" text-anchor="middle" fill="${col}" font-size="10">${v.pieces.length ? v.pieces.map(k => ICONS[k]).join(' ') : '+ 조합'}</text></g>`;
+    }
+    return `<svg id="network" viewBox="0 0 930 350" role="img" aria-label="신경회로"><defs><radialGradient id="cell"><stop stop-color="#a9eddb"/><stop offset=".42" stop-color="#4b9b96"/><stop offset="1" stop-color="#214457"/></radialGradient><radialGradient id="bgGlow"><stop stop-color="#41537b" stop-opacity=".23"/><stop offset="1" stop-color="#131c35" stop-opacity="0"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cx="500" cy="170" rx="440" ry="230" fill="url(#bgGlow)"/><g opacity=".15" fill="none" stroke="#7891ae" stroke-width="1">${Array.from({ length: 8 }, (_, i) => `<path d="M0 ${30 + i * 44} Q210 ${80 + i * 31} 455 ${15 + i * 45} T930 ${40 + i * 38}"/>`).join('')}</g><g class="monster-wrap" transform="translate(${stage.neurons === 1 ? 135 : 75} ${stage.neurons === 3 ? 45 : 145})"><g transform="scale(${stage.neurons === 1 ? 1.55 : stage.neurons === 2 ? .85 : .65})"><g class="monster" id="monster">${monster(stage.monster)}</g></g></g><text x="${stage.neurons === 1 ? 135 : 75}" y="${stage.neurons === 3 ? 105 : 255}" text-anchor="middle" class="monster-name">${stage.name.split(' ')[0]}</text>${paths}${links}${cells}${sockets}<g id="fx" pointer-events="none"/></svg>`;
+}
+function mountGame(root) {
+    let stageIndex = 0, plan = emptyPlan(STAGES[0]), active = STAGES[0].slots[0].id, selected = null, score = 0, retries = 0, totalRetries = 0, totalUsed = 0, streak = 0, mode = 'menu', phase = 'design', paused = false, speed = 1, reduce = false, raf = 0, elapsed = 0, lastTime = 0, result = null, modal = '', message = '', lastFx = 0;
+    let audio = null;
+    let sound = true;
+    const tone = (freq, dur = .09) => { if (!sound)
+        return; try {
+        audio ??= new AudioContext();
+        void audio.resume();
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.type = 'sine';
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(.035, audio.currentTime);
+        g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + dur);
+        o.connect(g);
+        g.connect(audio.destination);
+        o.start();
+        o.stop(audio.currentTime + dur);
+    }
+    catch { } };
+    let history = [];
+    let compare = null;
+    let saved = null;
+    try {
+        saved = JSON.parse(localStorage.getItem(saveKey) || 'null');
+        speed = saved?.speed || 1;
+        reduce = !!saved?.reduce;
+        sound = saved?.sound !== false;
+    }
+    catch { }
+    const stage = () => STAGES[stageIndex];
+    const persist = () => { try {
+        saved = { ...saved, stage: stageIndex, score, retries, totalRetries, totalUsed, streak, plan, best: Math.max(score, saved?.best || 0), speed, reduce, sound, cleared: phase === 'success', finished: mode === 'finish' };
+        localStorage.setItem(saveKey, JSON.stringify(saved));
+    }
+    catch { } };
+    const $ = (sel) => root.querySelector(sel);
+    const set = (s) => { message = s; const el = $('#notice'); if (el)
+        el.textContent = s; };
+    const setup = (i) => { stageIndex = i; history = []; compare = null; plan = emptyPlan(stage()); active = stage().slots.find(x => stage().budget[x.type] > 0)?.id || stage().slots[0].id; selected = null; phase = 'design'; result = null; elapsed = 0; paused = false; retries = 0; message = ''; mode = 'game'; persist(); render(); };
+    const remember = () => { history.push(JSON.parse(JSON.stringify(plan))); if (history.length > 40)
+        history.shift(); };
+    const total = () => PIECES.reduce((n, k) => n + used(plan, k), 0);
+    function render() {
+        root.className = `tickle ${reduce ? 'reduce' : ''}`;
+        if (mode === 'menu') {
+            root.innerHTML = `<main class="menu"><div class="eyebrow">NEURAL SIGNAL LAB // 01</div><div class="menu-monsters"><svg viewBox="-110 -90 220 180"><g class="monster">${monster(0)}</g></svg></div><h1>TICKLE<span>:</span><small>SYNAPSE PUZZLE</small></h1><p>신호를 조합하고, 역치를 제어하라.</p><div class="menu-buttons"><button class="primary" data-action="start">게임 시작 <span>→</span></button><button data-action="continue" ${!saved || typeof saved.stage !== 'number' || saved.finished ? 'disabled' : ''}>이어하기</button><button data-action="help">조작 방법</button><button data-action="settings">설정</button></div><div class="foot">최고 점수 ${saved?.best || 0} · 2D 신경 전략 퍼즐</div></main>${modalHTML()}`;
+            return;
+        }
+        if (mode === 'finish') {
+            root.innerHTML = `<main class="menu"><div class="eyebrow">CIRCUIT COMPLETE</div><div class="menu-monsters"><svg viewBox="-100 -90 200 180"><g class="monster">${monster(4)}</g></svg></div><h1>회로 안정화<small>MISSION COMPLETE</small></h1><div class="stats"><div>점수<strong>${score}</strong></div><div>클리어<strong>${STAGES.length}/${STAGES.length}</strong></div><div>사용 조각<strong>${totalUsed}</strong></div><div>재시도<strong>${totalRetries}</strong></div></div><button class="primary" data-action="menu">메인 메뉴</button></main>`;
+            return;
+        }
+        const s = stage();
+        const a = s.slots.find(x => x.id === active);
+        const v = plan[a.id];
+        const locked = phase === 'running' || phase === 'success';
+        const editable = !locked;
+        const isDone = phase === 'success' || phase === 'failed';
+        root.innerHTML = `<main class="game"><header class="top hud"><div class="stage-label"><small>STAGE ${String(stageIndex + 1).padStart(2, '0')} / ${STAGES.length}</small><strong>${s.name}</strong></div><h2>${s.mission}</h2><div class="top-right"><span class="score">★ <b>${score}</b></span><button data-action="pause" title="일시 정지" aria-label="일시 정지">${paused ? '▶' : 'Ⅱ'}</button><button data-action="settings" title="설정" aria-label="설정">⚙</button><button data-action="menu" title="메뉴" aria-label="메뉴">⌂</button></div></header><section class="arena ${s.neurons > 1 ? 'multi' : ''}"><div class="board">${makeBoard(s, plan, active)}</div><div class="monster-tag"><span class="${s.stimuli.some(z => z.type === 'e') ? 'e' : 'i'}">${s.stimuli.length ? '자극 예고 ' + s.stimuli.map(z => z.type === 'e' ? '+' : '−').join(' ') : '신호 대기'}</span></div><div class="mini-graph"><div class="graph-title">막전위 <span>${s.comparison ? (compare ? '비교 2 / 2' : '비교 1 / 2') : 'mV'}</span></div><canvas id="graph" width="540" height="170" aria-label="막전위 그래프"></canvas></div><div class="arena-status" id="notice" role="status">${esc(message || (selected ? '결합할 시냅스를 선택하세요.' : phase === 'running' ? '신호 전달 중' : s.comparison && compare ? '다른 강도로 다시 한 번!' : '조각을 선택하거나 끌어 놓으세요.'))}</div><span class="arena-clock" id="clock">${fmt(elapsed)}</span></section><section class="timeline-panel"><div class="timeline-label">타임라인 <small>◆ 괴물 · ● 내 신호</small></div><div id="timeline"></div></section><section class="slot-editor"><div class="slot-info"><b>${letter(a.neuron)}-${a.id.slice(1)} ${ICONS[a.type]}</b><small>×${a.weight} · 지연 ${fmt(a.lag)}</small></div><div class="placed">${v.pieces.length ? v.pieces.map((k, j) => `<button ${editable ? '' : 'disabled'} class="chip ${k}" data-remove="${j}" data-origin="${a.id}" data-kind="${k}" title="클릭 제거 또는 드래그 이동">${ICONS[k]} <small>×</small></button>`).join('') : '<span class="empty-slot">빈 슬롯</span>'}</div><label class="time-control"><span>시점 <b id="startvalue">${fmt(v.start)}</b></span><input ${editable ? '' : 'disabled'} aria-label="발생 시점" data-range="start" type="range" min="0" max="1500" step="10" value="${v.start}"></label><label class="time-control"><span>간격 <b id="intervalvalue">${fmt(v.interval)}</b></span><input ${editable && v.pieces.includes('repeat') ? '' : 'disabled'} aria-label="반복 간격" data-range="interval" type="range" min="60" max="500" step="10" value="${v.interval}"></label><button class="small-help" data-action="help" title="도움말" aria-label="도움말">?</button></section><footer class="actionbar"><div class="pieces">${PIECES.map(k => `<button ${editable && s.budget[k] - used(plan, k) > 0 ? '' : 'disabled'} class="piece ${k} ${selected === k ? 'chosen' : ''}" data-piece="${k}"><b>${ICONS[k]}</b><span>${k === 'e' ? '흥분' : k === 'i' ? '억제' : NAMES[k]} ×${s.budget[k] - used(plan, k)}</span></button>`).join('')}</div><div class="action-buttons"><button data-action="undo" ${editable && history.length ? '' : 'disabled'}><b>↶</b><span>취소</span></button><button data-action="reset" ${editable ? '' : 'disabled'}><b>↺</b><span>초기화</span></button>${phase === 'success' ? '<button class="primary" data-action="next">' + (stageIndex === STAGES.length - 1 ? '결과 보기' : '다음 단계') + ' →</button>' : phase === 'running' ? '<button class="primary" data-action="pause">' + (paused ? '계속 ▶' : 'Ⅱ 정지') + '</button>' : '<button class="primary" data-action="run">▶ ' + (phase === 'failed' ? '재도전' : '실행') + '</button>'}</div></footer></main>${modalHTML()}`;
+        timeline();
+        graph();
+        composition();
+        if (result)
+            paint();
+    }
+    function modalHTML() { if (!modal)
+        return ''; return `<div class="overlay"><div class="dialog"><button class="close" data-action="close">×</button><div class="eyebrow">TICKLE / ${modal === 'help' ? 'FIELD GUIDE' : modal === 'settings' ? 'OPTIONS' : 'PAUSE'}</div>${modal === 'help' ? `<h2>신호를 설계하세요</h2><p>조각 선택 → 같은 유형의 시냅스 터치. 강도 ◆는 전위 크기, 반복 ↻은 입력 횟수, 지연 ◷은 도착 시간을 15 ms 늘립니다. 슬롯의 배수와 지연도 적용됩니다.</p><p>발생 시점과 반복 간격을 조절하세요. 타임라인의 ◆는 괴물 입력, ●는 내 입력입니다. 슬롯 안의 조각을 클릭해 제거하거나 다른 슬롯으로 드래그할 수 있습니다.</p><p>EPSP/IPSP는 국소적인 등급성 전위이며 지수적으로 감소합니다. 시공간적 가중 결과 −55mV 이상이면 고정 크기 +30mV 활동 전위가 발생합니다. 발화 후 입력을 초기화하고 15 ms(게임용) 불응기에 도착한 입력은 무시합니다. 다음 시냅스에서 새로운 EPSP/IPSP가 생성됩니다. 억제는 과분극으로 단순화했고, 표시 시간은 실제 신경생리 시간과 다릅니다. 실제 억제에는 션팅 억제도 있으며 활동 전위 파형은 정형화된 간이 표현입니다. 입력의 크기·시간 상수·역치 등은 게임용이며 모든 실제 뉴런에 동일하지 않습니다.</p>` : modal === 'settings' ? `<h2>설정</h2><label>신호 재생 속도 <select id="speed"><option value="0.65" ${speed === .65 ? 'selected' : ''}>느리게</option><option value="1" ${speed === 1 ? 'selected' : ''}>기본</option><option value="1.6" ${speed === 1.6 ? 'selected' : ''}>빠르게</option></select></label><label class="setting"><input id="sound" type="checkbox" ${sound ? 'checked' : ''}> 효과음</label><label class="setting"><input id="reduce" type="checkbox" ${reduce ? 'checked' : ''}> 움직임 효과 줄이기</label>` : `<h2>일시 정지</h2><p>신경 회로를 다시 실행할 준비가 되면 계속하세요.</p>`}<button class="primary" data-action="close">${modal === 'pause' ? '계속하기' : '닫기'}</button></div></div>`; }
+    function composition() { const v = plan[active], s = stage().slots.find(x => x.id === active); const signals = plannedSignals(stage(), plan).filter(x => x.slot === active); const el = $('#composition'); if (el)
+        el.textContent = signals.length ? `${NAMES[s.type]} ${signals[0].amplitude.toFixed(1)} mV × ${signals.length}회 · 첫 도착 ${fmt(signals[0].at)}` : '흥분성/억제성 조각을 넣어 입력을 활성화하세요.'; }
+    function timeline() { const el = $('#timeline'); if (!el)
+        return; const s = stage(), signals = [...s.stimuli, ...plannedSignals(s, plan)]; el.innerHTML = `<svg viewBox="0 0 490 ${s.neurons * 34 + 26}" class="timeline-svg" aria-label="신호 도착 시간">${Array.from({ length: 5 }, (_, i) => `<line x1="${36 + i * 108}" x2="${36 + i * 108}" y1="4" y2="${s.neurons * 34 + 3}" stroke="#34435e" stroke-dasharray="2 4"/><text x="${36 + i * 108}" y="${s.neurons * 34 + 20}" text-anchor="middle" fill="#9ba9c4" font-size="10">${i * 50}</text>`).join('')}${Array.from({ length: s.neurons }, (_, i) => `<text x="6" y="${22 + i * 34}" fill="#b5c1d8" font-size="11">${letter(i)}</text><line x1="36" x2="468" y1="${17 + i * 34}" y2="${17 + i * 34}" stroke="#4b5870"/>`).join('')}${signals.map((x, i) => { const a = 36 + clamp(x.at / END, 0, 1) * 432, y = 17 + x.neuron * 34 + (x.source === 'monster' ? -7 : 7), c = x.type === 'e' ? COLORS[0] : COLORS[1]; return x.source === 'monster' ? `<path d="M${a} ${y - 5}l5 5 -5 5 -5 -5Z" fill="${c}"><title>괴물 ${x.amplitude}mV · ${fmt(x.at)}</title></path>` : `<circle data-timeline-slot="${x.slot}" cx="${a}" cy="${y}" r="7" fill="${c}" style="cursor:ew-resize;touch-action:none"><title>${x.slot} · ${x.amplitude.toFixed(1)}mV · ${fmt(x.at)}</title></circle>`; }).join('')}<line id="playhead" x1="36" x2="36" y1="0" y2="${s.neurons * 34 + 4}" stroke="#ffd277" stroke-width="1.5"/></svg>`; }
+    function graph() { const canvas = $('#graph'); if (!canvas)
+        return; const ctx = canvas.getContext('2d'); const w = canvas.width, h = canvas.height, pad = 38; const y = (v) => 10 + (34 - v) / 124 * (h - 28); const x = (t) => pad + t / END * (w - pad - 9); ctx.clearRect(0, 0, w, h); ctx.font = '14px sans-serif'; ctx.fillStyle = '#aab7cb'; for (const v of [30, -55, -70, -90]) {
+        ctx.strokeStyle = v === -55 ? '#e5a95e' : '#2f3d58';
+        ctx.setLineDash(v === -55 ? [5, 4] : []);
+        ctx.beginPath();
+        ctx.moveTo(pad, y(v));
+        ctx.lineTo(w - 9, y(v));
+        ctx.stroke();
+        ctx.fillText(String(v), 4, y(v) + 3);
+    } ctx.setLineDash([]); for (let i = 0; i <= 4; i++)
+        ctx.fillText(`${i * 50}`, x(i * 500) - 8, h - 3); for (let n = 0; n < stage().neurons; n++) {
+        ctx.strokeStyle = COLORS[n];
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const frames = result?.frames || [[REST, REST, REST]];
+        const count = result ? Math.min(frames.length - 1, Math.floor(elapsed / STEP)) : 0;
+        for (let j = 0; j <= count; j++) {
+            const xx = x(j * STEP);
+            let value = frames[j][n];
+            if (result) {
+                const f = result.fires.find(z => z.neuron === n && j * STEP >= z.at && j * STEP - z.at <= 50);
+                if (f) {
+                    const d = j * STEP - f.at;
+                    value = d === 0 ? 30 : d === 10 ? 12 : d === 20 ? -30 : d === 30 ? -76 : d === 40 ? -74 : -70;
+                }
+            }
+            const yy = y(value);
+            j === 0 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy);
+        }
+        if (!result)
+            ctx.lineTo(w - 9, y(REST));
+        ctx.stroke();
+        ctx.fillStyle = COLORS[n];
+        ctx.fillText(letter(n), w - 20 - n * 17, 12);
+    } if (compare && stage().comparison) {
+        ctx.strokeStyle = '#d5a4fa';
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let j = 0; j < compare.frames.length; j++) {
+            const xx = x(j * STEP + (result?.fires[0]?.at ?? compare.fires[0].at) - compare.fires[0].at), yy = y((() => { const f = compare.fires.find(z => j * STEP >= z.at && j * STEP - z.at <= 50); if (!f)
+                return compare.frames[j][0]; const d = j * STEP - f.at; return d === 0 ? 30 : d === 10 ? 12 : d === 20 ? -30 : d === 30 ? -76 : d === 40 ? -74 : -70; })());
+            j === 0 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+    } if (result)
+        for (const f of result.fires.filter(z => z.at <= elapsed)) {
+            ctx.fillStyle = '#ffd277';
+            ctx.beginPath();
+            ctx.arc(x(f.at), y(f.peak), 3, 0, Math.PI * 2);
+            ctx.fill();
+        } }
+    function paint() {
+        if (!result)
+            return;
+        const t = elapsed, frame = result.frames[Math.min(result.frames.length - 1, Math.floor(t / STEP))];
+        const fx = $('#fx');
+        let visuals = '';
+        for (let n = 0; n < stage().neurons; n++) {
+            const voltage = $(`#voltage${n}`), soma = $(`#soma${n}`), wave = $(`#wave${n}`);
+            const meter = $(`#meter${n}`), count = $(`#count${n}`);
+            if (meter)
+                meter.setAttribute('width', String(clamp((frame[n] + 75) / 20 * 70, 0, 90)));
+            if (count)
+                count.textContent = `발화 ${result.fires.filter(z => z.neuron === n && z.at <= t).length}회`;
+            const th = $(`#threshold${n}`);
+            const prev = result.fires.filter(z => z.neuron === n && z.at <= t).at(-1);
+            if (th)
+                th.textContent = prev && t - prev.at < 150 ? '절대 불응기' : stage().relative && prev && t - prev.at < 250 ? '유효 역치 −50 mV' : '역치 −55 mV';
+            if (voltage)
+                voltage.textContent = `${frame[n].toFixed(1)} mV`;
+            const f = result.fires.find(x => x.neuron === n && t >= x.at && t - x.at < 240);
+            if (soma) {
+                soma.setAttribute('style', f ? 'fill:#dcae57;filter:url(#glow)' : `fill:${frame[n] > REST ? '#3e786f' : frame[n] < REST ? '#574279' : 'url(#cell)'}`);
+            }
+            if (wave) {
+                wave.setAttribute('opacity', f ? String(1 - (t - f.at) / 240) : '0');
+                wave.setAttribute('r', f ? String(48 + (t - f.at) * .19) : '52');
+            }
+            if (f && !stage().links.some(l => l.from === n)) {
+                const q = position(stage(), n);
+                const progress = clamp((t - f.at) / 240, 0, 1);
+                visuals += `<circle cx="${q.x + 45 + progress * (stage().neurons === 1 ? 190 : 75)}" cy="${q.y}" r="5" fill="#ffd277" filter="url(#glow)"/>`;
+            }
+        }
+        for (const e of result.received) {
+            const d = t - e.at;
+            if (d < 0 || d > 190)
+                continue;
+            const q = position(stage(), e.neuron), a = e.slot ? socketPos(stage(), e.slot) : { x: q.x - 45, y: q.y - 25 }, c = e.type === 'e' ? COLORS[0] : COLORS[1];
+            for (let k = 0; k < 4; k++) {
+                const f = clamp(d / 190, 0, 1);
+                visuals += `<circle cx="${a.x - 7 + f * 20}" cy="${a.y - 8 + k * 5 + Math.sin(k + d / 30) * 2}" r="${2 - k * .15}" fill="${c}" opacity="${1 - f}" filter="url(#glow)"/>`;
+            }
+            visuals += `<circle cx="${q.x}" cy="${q.y}" r="${39 + d * .09}" stroke="${c}" stroke-width="2" fill="none" opacity="${.7 * (1 - d / 190)}"/>`;
+        }
+        for (const f of result.fires)
+            for (const l of stage().links.filter(z => z.from === f.neuron)) {
+                const d = t - f.at;
+                if (d < 0 || d > l.lag)
+                    continue;
+                const a = position(stage(), l.from), b = position(stage(), l.to), u = d / l.lag, k = 1 - u, x = k * k * k * (a.x + 48) + 3 * k * k * u * (a.x + 128) + 3 * k * u * u * (b.x - 106) + u * u * u * (b.x - 47), y = k * k * k * a.y + 3 * k * k * u * a.y + 3 * k * u * u * b.y + u * u * u * b.y;
+                visuals += `<circle cx="${x}" cy="${y}" r="6" fill="#ffd277" filter="url(#glow)"/>`;
+            }
+        if (fx)
+            fx.innerHTML = visuals;
+        const monsterEl = $('#monster');
+        if (monsterEl)
+            monsterEl.classList.toggle('alert', stage().stimuli.some(e => t >= e.at - 140 && t <= e.at + 60));
+        const head = $('#playhead');
+        if (head) {
+            const x = 36 + t / END * 432;
+            head.setAttribute('x1', String(x));
+            head.setAttribute('x2', String(x));
+        }
+        const clock = $('#clock');
+        if (clock)
+            clock.textContent = fmt(t);
+        graph();
+    }
+    function tick(now) { if (phase !== 'running')
+        return; if (!lastTime)
+        lastTime = now; if (!paused)
+        elapsed = Math.min(END, elapsed + (now - lastTime) * .55 * speed); lastTime = now; if (now - lastFx > 24) {
+        paint();
+        lastFx = now;
+    } if (elapsed >= END) {
+        finish();
+        return;
+    } raf = requestAnimationFrame(tick); }
+    function finish() { if (!result)
+        return; if (stage().comparison && result.success) {
+        const amp = Math.max(0, ...plannedSignals(stage(), plan).map(z => z.amplitude));
+        if (!compare) {
+            compare = { amp, frames: result.frames, fires: result.fires };
+            phase = 'failed';
+            message = '첫 발화 성공! 강도를 바꾸고 다시 실행하세요.';
+            render();
+            return;
+        }
+        if (Math.abs(amp - compare.amp) < .01) {
+            phase = 'failed';
+            message = '입력 강도를 다르게 조합해 보세요.';
+            render();
+            return;
+        }
+    } phase = result.success ? 'success' : 'failed'; tone(result.success ? 880 : 180, .2); if (result.success) {
+        streak++;
+        const pts = Math.max(100, 1000 - total() * 70 - retries * 100) + streak * 50;
+        score += pts;
+        totalUsed += total();
+        message = stage().comparison ? '실무율 발견! 입력 강도는 달라도 활동 전위의 크기는 같아요.' : `미션 성공! +${pts}점`;
+    }
+    else {
+        retries++;
+        totalRetries++;
+        streak = 0;
+        const bad = stage().goal.findIndex((g, i) => g !== null && g !== result.counts[i]);
+        const fires = result.fires.filter(f => f.neuron === bad);
+        message = bad < 0 ? '발화 시점이 목표 범위를 벗어났습니다.' : stage().goal[bad] === 0 ? `${letter(bad)}에서 ${fmt(fires[0]?.at || 0)}에 발화했습니다. 억제 입력을 조절해 보세요.` : result.counts[bad] === 0 ? `${letter(bad)}의 막전위가 역치에 도달하지 못했습니다.` : `${letter(bad)}에서 ${result.counts[bad]}회 발화했습니다. 반복 입력 간격을 조절하세요.`;
+    } persist(); render(); const mo = $('#monster .mouth'); if (mo)
+        mo.setAttribute('d', result.success ? 'M-10 13 Q0 29 10 13' : 'M-8 21 Q0 11 8 21'); }
+    function edit() { phase = 'design'; result = null; elapsed = 0; message = ''; }
+    function place(id, k, origin, index) { if (phase === 'running' || phase === 'success')
+        return; if (!canPlace(stage(), plan, id, k, origin)) {
+        set('슬롯 유형, 보관함 개수 또는 슬롯 최대 입력량을 확인하세요.');
+        return;
+    } remember(); if (origin && index !== undefined) {
+        if (k === 'e' || k === 'i')
+            plan[origin].pieces = [];
+        else
+            plan[origin].pieces.splice(index, 1);
+    } plan[id].pieces.push(k); tone(k === 'i' ? 310 : 620); active = id; selected = null; edit(); persist(); render(); }
+    function action(a) { if (a === 'start') {
+        cancelAnimationFrame(raf);
+        score = 0;
+        streak = 0;
+        totalRetries = 0;
+        totalUsed = 0;
+        setup(0);
+    }
+    else if (a === 'continue' && saved) {
+        stageIndex = clamp(saved.stage || 0, 0, STAGES.length - 1);
+        plan = { ...emptyPlan(stage()), ...saved.plan };
+        active = stage().slots[0].id;
+        score = saved.score || 0;
+        retries = saved.retries || 0;
+        totalRetries = saved.totalRetries || 0;
+        totalUsed = saved.totalUsed || 0;
+        streak = saved.streak || 0;
+        mode = 'game';
+        if (saved.cleared) {
+            if (stageIndex === STAGES.length - 1) {
+                mode = 'finish';
+                persist();
+                render();
+            }
+            else
+                setup(stageIndex + 1);
+        }
+        else {
+            edit();
+            render();
+        }
+    }
+    else if (a === 'menu') {
+        cancelAnimationFrame(raf);
+        if (mode === 'game') {
+            if (phase === 'running')
+                edit();
+            persist();
+        }
+        mode = 'menu';
+        modal = '';
+        paused = false;
+        render();
+    }
+    else if (a === 'help' || a === 'settings' || a === 'pause') {
+        if (phase === 'running')
+            paused = true;
+        modal = a;
+        render();
+    }
+    else if (a === 'close') {
+        modal = '';
+        paused = false;
+        lastTime = 0;
+        render();
+    }
+    else if (a === 'undo') {
+        if (history.length) {
+            plan = history.pop();
+            selected = null;
+            edit();
+            persist();
+            render();
+        }
+    }
+    else if (a === 'reset') {
+        remember();
+        plan = emptyPlan(stage());
+        selected = null;
+        edit();
+        persist();
+        render();
+    }
+    else if (a === 'run') {
+        if (Object.values(plan).some(v => v.pieces.length && !v.pieces.some(k => k === 'e' || k === 'i'))) {
+            set('보조 조각만 있는 슬롯은 입력 종류를 추가하거나 조각을 제거하세요.');
+            return;
+        }
+        tone(490);
+        result = simulate(stage(), plan);
+        phase = 'running';
+        elapsed = 0;
+        paused = false;
+        lastTime = 0;
+        message = '';
+        selected = null;
+        render();
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(tick);
+    }
+    else if (a === 'next') {
+        if (stageIndex === STAGES.length - 1) {
+            mode = 'finish';
+            persist();
+            render();
+        }
+        else
+            setup(stageIndex + 1);
+    } }
+    let timeDrag = null;
+    let drag = null;
+    let suppress = false;
+    const pointerDown = (e) => { const marker = e.target.closest('[data-timeline-slot]'); if (marker && phase !== 'running' && phase !== 'success') {
+        const id = marker.dataset.timelineSlot;
+        const svg = marker.closest('svg');
+        const matrix = svg.getScreenCTM();
+        if (matrix) {
+            remember();
+            active = id;
+            timeDrag = { id, x: e.clientX, start: plan[id].start, scale: matrix.a };
+            e.preventDefault();
+            return;
+        }
+    } if (e.target.matches('input[data-range]'))
+        remember(); if (e.button !== 0 || phase === 'running' || phase === 'success')
+        return; const target = e.target.closest('[data-piece],[data-remove]'); if (!target || target.hasAttribute('disabled'))
+        return; const kind = (target.dataset.piece || target.dataset.kind); drag = { kind, origin: target.dataset.origin, index: target.dataset.remove !== undefined ? Number(target.dataset.remove) : undefined, x: e.clientX, y: e.clientY, moved: false }; };
+    const pointerMove = (e) => { if (timeDrag) {
+        const d = timeDrag;
+        plan[d.id].start = clamp(Math.round((d.start + (e.clientX - d.x) / d.scale * END / 432) / 10) * 10, 0, 1500);
+        timeline();
+        const r = $('[data-range="start"]');
+        if (r)
+            r.value = String(plan[d.id].start);
+        const v = $('#startvalue');
+        if (v)
+            v.textContent = fmt(plan[d.id].start);
+        return;
+    } if (!drag)
+        return; if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 7) {
+        drag.moved = true;
+        const g = document.createElement('div');
+        g.className = `drag-ghost ${drag.kind}`;
+        g.textContent = `${ICONS[drag.kind]} ${NAMES[drag.kind]}`;
+        document.body.append(g);
+        drag.ghost = g;
+    } if (drag.ghost) {
+        drag.ghost.style.left = e.clientX + 'px';
+        drag.ghost.style.top = e.clientY + 'px';
+    } };
+    const pointerUp = (e) => { if (timeDrag) {
+        timeDrag = null;
+        edit();
+        persist();
+        render();
+        return;
+    } if (!drag)
+        return; const d = drag; drag = null; d.ghost?.remove(); if (d.moved) {
+        suppress = true;
+        window.setTimeout(() => suppress = false, 250);
+        const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-slot],[data-tab]');
+        const id = target?.dataset.slot || target?.dataset.tab;
+        if (id)
+            place(id, d.kind, d.origin, d.index);
+    } };
+    const click = (e) => { if (suppress) {
+        suppress = false;
+        return;
+    } const target = e.target.closest('button,[data-slot]'); if (!target || target.hasAttribute('disabled'))
+        return; const d = target.dataset; if (d.action) {
+        action(d.action);
+        return;
+    } if (d.piece) {
+        selected = selected === d.piece ? null : d.piece;
+        render();
+        return;
+    } if (d.slot || d.tab) {
+        const id = (d.slot || d.tab);
+        if (selected && phase !== 'running' && phase !== 'success')
+            place(id, selected);
+        else {
+            active = id;
+            render();
+        }
+        return;
+    } if (d.remove !== undefined) {
+        remember();
+        if (d.kind === 'e' || d.kind === 'i')
+            plan[active].pieces = [];
+        else
+            plan[active].pieces.splice(Number(d.remove), 1);
+        edit();
+        persist();
+        render();
+    } };
+    root.addEventListener('change', e => { const t = e.target; if (t.dataset.range)
+        persist(); });
+    const input = (e) => { const el = e.target; if (el.dataset.range) {
+        const k = el.dataset.range;
+        plan[active][k] = Number(el.value);
+        edit();
+        const val = $(`#${k}value`);
+        if (val)
+            val.textContent = fmt(Number(el.value));
+        composition();
+        timeline();
+        graph();
+        persist();
+    }
+    else if (el.id === 'speed') {
+        speed = Number(el.value);
+        try {
+            localStorage.setItem(saveKey, JSON.stringify({ ...saved, speed, reduce }));
+        }
+        catch { }
+    }
+    else if (el.id === 'sound') {
+        sound = el.checked;
+        try {
+            localStorage.setItem(saveKey, JSON.stringify({ ...saved, sound }));
+        }
+        catch { }
+    }
+    else if (el.id === 'reduce') {
+        reduce = el.checked;
+        root.classList.toggle('reduce', reduce);
+        try {
+            localStorage.setItem(saveKey, JSON.stringify({ ...saved, speed, reduce }));
+        }
+        catch { }
+    } };
+    const key = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-slot]')) {
+        e.preventDefault();
+        e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    } if (e.key === 'Escape' && modal)
+        action('close'); };
+    const cancel = () => { timeDrag = null; drag?.ghost?.remove(); drag = null; };
+    root.addEventListener('click', click);
+    root.addEventListener('input', input);
+    root.addEventListener('pointerdown', pointerDown);
+    root.addEventListener('keydown', key);
+    window.addEventListener('pointermove', pointerMove);
+    window.addEventListener('pointerup', pointerUp);
+    window.addEventListener('pointercancel', cancel);
+    render();
+    return () => { cancelAnimationFrame(raf); root.removeEventListener('click', click); root.removeEventListener('input', input); root.removeEventListener('pointerdown', pointerDown); root.removeEventListener('keydown', key); window.removeEventListener('pointermove', pointerMove); window.removeEventListener('pointerup', pointerUp); window.removeEventListener('pointercancel', cancel); cancel(); };
+}
+
+mountGame(document.getElementById("root"));</script></body></html>
